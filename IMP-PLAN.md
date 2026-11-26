@@ -101,25 +101,31 @@ MONITORING --(권한 회수/OS 중지)--> DEGRADED (상태 안내·정리)
 **완료 게이트 G0:** `docs/API-INTEGRATION.md` 검증 표에 확인 사실을 기입하고, 시작/감시 기술 위험을 명시.
 
 ### P1. 앱 초기화 및 도메인 계층
-- [ ] 실제 앱 개발을 시작할 때 현재 루트에 Android 프로젝트를 초기화한다. 중첩 프로젝트 폴더는 만들지 않는다.
-- [ ] 아직 없는 루트 Gradle 설정(`settings.gradle.kts`, `build.gradle.kts`, `gradle.properties`), Gradle Wrapper(`gradlew`, `gradlew.bat`, `gradle/wrapper/*`)와 버전 카탈로그를 생성한다.
-- [ ] 아직 없는 앱 설정(`app/build.gradle.kts`, `proguard-rules.pro`), `AndroidManifest.xml`, `AchachaApplication.kt`, `MainActivity.kt` 및 기본 리소스를 생성한다.
-- [ ] Kotlin + Compose + Material 3 기본 화면, 라우팅, 테마와 권한 안내 화면을 구성하고 최초 `assembleDebug`를 통과시킨다.
-- [ ] 공통 모델과 `BusRepository` 인터페이스 정의.
-- [ ] 개발 전용 `FakeBusDataSource`와 fixture는 `src/debug`에만 두고 모의 모드를 화면에 명확히 표시한다.
-- [ ] API 키/환경설정 `.gitignore`, 제공기관별 어댑터 구현.
+- [x] 현재 루트에 Android 프로젝트를 초기화했다. 중첩 프로젝트 폴더는 만들지 않았다.
+- [x] 루트 Gradle 설정, Gradle Wrapper와 버전 카탈로그를 생성했다.
+- [x] 앱 Gradle 설정, `AndroidManifest.xml`, `AchachaApplication.kt`, `MainActivity.kt` 및 기본 리소스를 생성했다.
+- [x] Kotlin + Compose + Material 3 시작 화면과 테마를 구성하고 `testDebugUnitTest`, `assembleDebug`, `lintDebug`를 통과시켰다.
+- [x] P2 연동을 위한 공통 모델과 `BusRepository` 인터페이스를 정의했다.
+- [x] 인증정보가 없는 최소 `FakeBusRepository`를 `src/debug`에만 두었다.
+- [ ] 제공기관별 어댑터와 실제 화면 라우팅은 P2에서 구현한다.
+- [ ] 알림 권한 안내와 백그라운드 감시는 P3에서 구현한다.
+
+P1 완료 기록(2026-11-25): 첫 화면의 등록 버튼은 등록 순서 안내만 열며, 실제 검색·저장 기능은 P2 예정임을 화면에 표시한다. Android 앱 소스에는 공공데이터포털 인증키를 포함하지 않았다.
 - [ ] 정상/누락/오류/시간 역전의 파서 테스트.
 - [ ] 실제 Kotlin/XML/리소스 파일이 생성된 디렉터리에서는 해당 `.gitkeep`을 제거한다.
 
 **완료 게이트 G1:** 로컬 빌드 및 기본 단위 테스트 통과, 제공기관별 파싱 결과 공통 모델 통일.
 
 ### P2. 실시간 조회·검색 화면
-- [ ] 서울·경기 정류장/노선 검색(방향·순번 포함).
-- [ ] 실시간 이번 버스 / 다음 버스 표시, 정보 없음 구별.
-- [ ] 마지막 조회 시각과 제공기관 표시.
-- [ ] 새로고침, 오류 재시도, 로딩 상태.
+- [x] 서울·경기 정류장/노선 검색(방향·순번 포함).
+- [x] 실시간 이번 버스 / 다음 버스 표시, 정보 없음 구별.
+- [x] 마지막 조회 시각과 제공기관 표시.
+- [x] 새로고침, 오류 재시도, 로딩·빈 결과 상태.
+- [x] 여러 즐겨찾기 등록·이름 수정·삭제 및 DataStore 영구 저장.
+- [x] API Mapper, Repository MockWebServer, 중계 파서 단위 테스트.
+- [ ] 외부 HTTPS 중계 서버 배포와 Galaxy Z Flip4 실제 연결 검증(클라우드 계정/배포 승인 필요).
 
-**완료 게이트 G2:** 서울/경기 각각 실제 제공되는 노선으로 두 대 값을 확인(둘째 없을 때에도 정상 설명).
+**완료 게이트 G2:** 로컬 중계 통합에서 서울/경기 각각 두 대 값을 확인했고 둘째 없음 UI를 구현했다. 외부 HTTPS 배포 및 실기기 확인은 미검증으로 남긴다.
 
 ### P3. 알림 판단 엔진·즉시 감시
 - [ ] 1~120분 정수 자유 입력, 복수 알림 임계값 저장/검증.

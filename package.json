@@ -3,7 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test:api": "node scripts/test-bus-apis.mjs"
+    "test:api": "node scripts/test-bus-apis.mjs",
+    "test:routes": "node scripts/test-route-apis.mjs",
+    "test:relay": "node --test relay/test/*.test.mjs",
+    "relay": "node relay/src/server.mjs"
   }
 }
 

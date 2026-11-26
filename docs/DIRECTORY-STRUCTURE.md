@@ -1,6 +1,6 @@
 # 아차차 Android 디렉터리 구조
 
-> 상태: 구조만 생성됨. Kotlin 소스와 Android/Gradle 프로젝트 파일은 아직 구현되지 않았다.
+> 상태: P2 구현 완료. Android 앱과 최소 중계 서버 소스가 현재 루트에 함께 구성돼 있다.
 
 ## 설계 원칙
 
@@ -11,6 +11,7 @@
 - Repository 인터페이스는 `domain/repository`, 구현체는 `data`에 둔다.
 - 서울·경기 구현은 공통 `BusDataSource` 및 `BusRepository` 뒤에서 교체할 수 있게 한다.
 - 공용 Compose 요소만 `ui`에 두고 화면·ViewModel·UiState는 해당 `feature`에 둔다.
+- 공공데이터 인증키와 서울 HTTP API는 `relay` 경계 밖으로 노출하지 않는다.
 
 ## 주요 구조
 
@@ -51,6 +52,16 @@ app/src/main/java/com/jyeyeyej/achacha/
     └── theme/
 ```
 
+P2에서 실제로 추가된 주요 파일은 다음과 같다.
+
+```text
+relay/src/                         # 인증키를 보관하는 최소 중계 서버
+app/src/main/.../data/bus/         # HTTPS 중계 API 클라이언트와 Repository
+app/src/main/.../data/local/       # DataStore 즐겨찾기·연결 설정
+app/src/main/.../feature/home/      # 홈·검색·노선·등록·도착정보 화면과 ViewModel
+app/src/test/.../data/bus/          # Mapper·MockWebServer 테스트
+```
+
 ## 소스셋
 
 - `src/main`: 앱 공통 코드와 실제 기능
@@ -63,7 +74,7 @@ app/src/main/java/com/jyeyeyej/achacha/
 - 루트 `.env`는 PC API 검증 전용이며 Android 빌드에 포함하지 않는다.
 - `local.properties`는 SDK 경로 등 로컬 설정 전용이며 Git에 포함하지 않는다.
 - APK에 공공데이터 인증키를 넣지 않는 구성을 우선한다.
-- 서울 API의 HTTP 통신 문제 때문에 운영 앱은 HTTPS 중계 서버 사용을 우선 검토한다.
+- 서울 API의 HTTP 통신 문제 때문에 Android 앱은 HTTPS 중계 서버만 사용한다.
 - `network_security_config.xml`에서 전체 cleartext 통신을 허용하지 않는다.
 
 ## Placeholder 정책
